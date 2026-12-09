@@ -10,4 +10,4 @@ project-root/
 
 
 
-intialized alemic file . created basic user table 
+intialized alembic file . created basic user table 
