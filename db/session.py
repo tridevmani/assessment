@@ -1,6 +1,6 @@
 from sqlmodel import SQLModel, app.db.Session, create_engine
 
-DATABASE_URL = "postgresql+psycopg2://postgres:Tridev7890@localhost:5432/assess"
+DATABASE_URL = "*******"
 
 engine = create_engine(DATABASE_URL, echo=True)
 
