@@ -3,6 +3,8 @@ from sqlmodel import Session
 
 from app.services import auth_service
 
+from fastapi import Request
+
 
 
 def register_user_controller(
@@ -30,11 +32,12 @@ def login_user_controller(
 ):
     return auth_service.login_user(db, user_data)
 
+
 def get_current_user_controller(
-    token: str,
+    request: Request,
     db: Session
 ):
     return auth_service.get_current_user(
-        token,
+        request,
         db
     )

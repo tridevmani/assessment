@@ -2,7 +2,8 @@ from app.core.security import create_access_token ,create_refresh_token, verify_
 from fastapi import HTTPException, status, Depends
 from sqlmodel import Session
 from pwdlib import PasswordHash
-
+from fastapi import Request
+from app.db.session import get_session
 from app.repositories.auth_repository import (
     create_user,
     get_user_by_email,
@@ -103,9 +104,15 @@ def login_user(
 
 
 def get_current_user(
-    token: str,
-    db: Session
+    request: Request,
+    db: Session = Depends(get_session)
 ):
+    print("ALL COOKIES RECEIVED:", request.cookies)
+    print("COOKIE HEADER:", request.headers.get("cookie"))
+
+
+    token = request.cookies.get("access_token")
+    #print(token)
 
     if not token:
         raise HTTPException(
@@ -138,3 +145,4 @@ def get_current_user(
         )
 
     return user
+

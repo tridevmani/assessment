@@ -42,7 +42,7 @@ def create_access_token(data: dict):
     })
 
     return jwt.encode(
-        to_encode,
+       to_encode,
         SECRET_KEY,
         algorithm=ALGORITHM
     )
@@ -52,7 +52,7 @@ def create_refresh_token(data: dict):
 
     to_encode = data.copy()
 
-    expire = datetime.now(timezone.utc) + timedelta(
+    expire =  datetime.now(timezone.utc) + timedelta(
         minutes=REFRESH_TOKEN_EXPIRE_MINUTES
     )
 
@@ -84,6 +84,7 @@ def verify_refresh_token(token: str):
 
     except jwt.InvalidTokenError:
         return None
+
 def verify_access_token(token: str):
 
     try:
