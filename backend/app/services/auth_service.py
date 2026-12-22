@@ -107,12 +107,8 @@ def get_current_user(
     request: Request,
     db: Session = Depends(get_session)
 ):
-    print("ALL COOKIES RECEIVED:", request.cookies)
-    print("COOKIE HEADER:", request.headers.get("cookie"))
-
 
     token = request.cookies.get("access_token")
-    #print(token)
 
     if not token:
         raise HTTPException(
@@ -145,4 +141,6 @@ def get_current_user(
         )
 
     return user
+
+
 

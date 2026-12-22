@@ -3,7 +3,7 @@ from datetime import datetime
 from enum import Enum
 
 from pydantic import BaseModel, Field, ConfigDict
-
+from app.db.models import Status, Priority
 
 class Priority(str, Enum):
     LOW="LOW"
@@ -28,12 +28,18 @@ class Ticketresponse(BaseModel):
     description: str
     status: Status
     priority: Priority
+    created_by: UUID
+    created_by_name: str
     created_at: datetime
-    updated_at : datetime
+    updated_at: datetime
     
     
+class UpdateTicketStatus(BaseModel):
+    status: Status
 
-
-    
+class Updatedticketresopnse(BaseModel):
+    status : Status
+    created_by : str
+    updated_at : datetime 
 
 
