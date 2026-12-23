@@ -1,25 +1,30 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react';
+import api from './network/httpclient';
+import Userregpage from './pages/Userregpage';
+
 function App() {
-  const [count, setCount] = useState(0);
-  const [backend,setbackend] = useState("");
+  const [backend, setBackend] = useState(" ");
+
   useEffect(() => {
+    function connectBackend() {
+      api.get('/')
+        .then((response) => {
+          setBackend(response.data.message);
+        })
+        .catch((error) => {
+          console.log("Error:", error.message);
+        });
+    }
 
-        fetch("http://127.0.0.1:8000/")
-            .then((response) => response.json())
-            .then((data) => {
-                setbackend(data.backend);
-            })
-            .catch((error) => {
-                console.log("error:", error);
-            });
-
-    }, []);
+    connectBackend();
+  }, []);
 
   return (
     <>
-    <h3> WELOCME TO VENDOR TICKET MANAGMENT SYSTEM</h3>
-    <h3> {backend} </h3>
-      </>
+      <h3>{backend}</h3>
+      <Userregpage/>
+    </>
   );
 }
+
 export default App;
