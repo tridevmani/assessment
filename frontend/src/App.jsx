@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import api from './network/httpclient';
 import Userregpage from './pages/Userregpage';
 
+
 function App() {
   const [backend, setBackend] = useState(" ");
 
@@ -20,11 +21,15 @@ function App() {
   }, []);
 
   return (
-    <>
-      <h3>{backend}</h3>
-      <Userregpage/>
-    </>
-  );
+        <div className="App">
+
+            <h3>{backend}</h3>
+
+            <Userregpage />
+            
+
+        </div>
+    );
 }
 
 export default App;

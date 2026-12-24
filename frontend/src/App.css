@@ -1,67 +1,96 @@
 
 .App {
-    text-align: center;
-    background-color: white ;
     min-height: 100vh;
+    background-color: #f4f6f9;
     padding: 30px;
+    text-align: center;
+}
+
+h2 {
+    color: indigo;
+    margin-bottom: 20px;
 }
 
 h3 {
     color: indigo;
 }
 
-h2{
-  color: indigo
+.register-container {
+    width: 350px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px;
+   
 }
+
+.login-container{
+     width: 350px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px;
+   
+
+}
+
 
 form {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
 }
 
 .label {
-    display: block;
-    font-size: larger;
-    color: white;
-    padding: 5px;
+    font-size: 15px;
+    color: #333;
+    text-align: left;
+    margin-top: 10px;
 }
 
 .input {
-    font-size: small;
+    font-size: 14px;
     padding: 10px;
-    margin: 5px;
-    width: 250px;
+    margin-top: 5px;
+    width: 100%;
+    box-sizing: border-box;
     border-radius: 5px;
     border: 1px solid gray;
 }
 
-.btn {
+.input:focus {
+    outline: none;
+    border: 1px solid indigo;
+}
+
+.button {
     color: white;
-    background-color: red;
-    border-radius: 2px;
-    font-size: small;
-    display: block;
+    background-color: indigo;
+    border-radius: 5px;
+    font-size: 15px;
     padding: 10px 20px;
-    margin: 15px auto;
+    margin-top: 20px;
     cursor: pointer;
     border: none;
 }
 
+.btn:hover {
+    background-color: #483d8b;
+}
+
 .error {
-    background-color: red;
-    color: white;
-    width: fit-content;
+    background-color: #ffe5e5;
+    color: red;
     padding: 10px;
-    margin: 10px auto;
-    font-size: small;
+    border-radius: 5px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
 }
 
 .success {
-    background-color: green;
-    color: black;
-    width: fit-content;
+    background-color: #e2f7e8;
+    color: green;
     padding: 10px;
-    margin: 10px auto;
-    font-size: small;
+    border-radius: 5px;
+    font-size: 13px;
 }
