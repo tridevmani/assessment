@@ -1,119 +1,86 @@
 import { useState } from "react";
-import { loginUser} from '../network/authapi';
+import { loginUser, getCurrentUser } from "../network/authapi";
+import Dashboard from "./Dashboard";
 
-function Userloginpage()
-{
-    const [email, setEmail] = useState("");
-    const [password,setPassword] = useState("");
-    const [error, setError] = useState("");
-    const [sucess, setSucess] = useState("");
+function Userloginpage() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+  const [dashboard, setDashboard] = useState(false);
+  const [currentUser, setCurrentUser] = useState(null);
 
-    async function handlelogin(e)
-    {
-        e.preventDefault();
-        setError("");
-        setSucess("");
+  async function handleLogin(e) {
+    e.preventDefault();
+    setError("");
+    setSuccess("");
 
-        const userLogin = {
-            email: email,
-            password: password
-        };
+    const userLogin = { email, password };
 
-        try{
-            const response = await loginUser(userLogin);
-            setSucess("Loggined Sucessfully");
-            console.log("User Logined sucessfully");
-            setEmail("");
-            setPassword("");
-
+    try {
+      await loginUser(userLogin);
+      const userData = await getCurrentUser();
+      setCurrentUser(userData);
+      setSuccess("Logged in successfully");
+      setEmail("");
+      setPassword("");
+      setDashboard(true);
+    } catch (err) {
+      console.error("Login failed:", err);
+      if (err.response) {
+        if (err.response.data.detail) {
+          setError(err.response.data.detail);
+        } else {
+          setError("Something went wrong, please try again");
         }
-        catch (error)
-        {
-            console.log("Loggined falied");
-
-            if (error.response)
-            {
-                
-            
-
-            if (error.response.data.detail)
-            {
-                
-                    setError(error.response.data.detail);
-                }
-
-                else
-                {
-                    setError("Something went wrong , please try agian");
-                }
-            }
-            
-
-            else
-            {
-                setError("unable to connect backend");
-            }
-        }
-
+      } else {
+        setError("Unable to connect to backend");
+      }
     }
+  }
 
-    let message = null;
+  if (dashboard) {
+    return <Dashboard currentuser={currentUser} />;
+  }
 
-    if (sucess)
-    {
-        message = <p className = "sucess"> {sucess} </p>;
+  let message = null;
+  if (success) {
+    message = <p className="sucess">{success}</p>; 
+  } else if (error) {
+    message = <p className="error">{error}</p>;
+  }
 
-    }
+  return (
+    <div className="login-container">
+      <h2>Login</h2>
+      <form onSubmit={handleLogin}>
+        <label className="label">Email</label>
+        <input
+          className="input"
+          type="email"
+          placeholder="Enter email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          required
+        />
 
+        <label className="label">Password</label>
+        <input
+          className="input"
+          type="password"
+          placeholder="Enter password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          required
+        />
 
-    else if (error)
-    {
-        message = <p className = "error"> {error} </p>;
-    }
-
-    else
-    {
-        message = null;
-    }
-
-    return (
-
-        <>
-        <div className="login-container"> 
-            
-            <h2> Login </h2>
-
-            <form onSubmit= {handlelogin}>
-
-            <label className ="label"> email</label>
-            <input 
-                className="input"
-                type= "email"
-                placeholder="Enter email"
-                value={email}
-                onChange={ (e) => setEmail(e.target.value)}
-                />
-            <label className = "label"> password </label>
-            <input 
-                className = "input"
-                type= "password"
-                placeholder = "Enter password"
-                value= {password}
-                onChange={(e) => setPassword(e.target.value)}
-                />
-            <button className="button"
-                    type="submit">
-                        login
-                    </button>
-
-            </form>
-            
-            {message}           
-            
-             </div>
-        </>
-    );
-
+        <button className="button" type="submit">
+          Login
+        </button>
+      </form>
+      {message}
+    </div>
+  );
 }
 
 export default Userloginpage;

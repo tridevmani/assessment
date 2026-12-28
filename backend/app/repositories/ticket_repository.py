@@ -21,6 +21,7 @@ def create_ticket(
     db.commit()
 
     db.refresh(new_ticket)
+    return new_ticket
 
 
 def get_all_tickets(
