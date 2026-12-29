@@ -1,4 +1,3 @@
-
 import api from './httpclient';
 
 export async function registerUser(userData) {
@@ -41,10 +40,4 @@ export async function logoutUser() {
 
     return response.data;
 }
-
-export async function createtickets(ticket_data) {
-    const response = await api.post('/api/v1/tickets', ticket_data);
-    return response.data;
-}
-
 

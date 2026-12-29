@@ -1,21 +1,22 @@
 import { useState } from "react";
 import { loginUser, getCurrentUser } from "../network/authapi";
-import Dashboard from "./Dashboard";
-
+import { useNavigate } from 'react-router-dom';
 function Userloginpage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
-  const [dashboard, setDashboard] = useState(false);
   const [currentUser, setCurrentUser] = useState(null);
+  const navigate = useNavigate();
 
   async function handleLogin(e) {
     e.preventDefault();
     setError("");
     setSuccess("");
 
-    const userLogin = { email, password };
+    const userLogin = { 
+      email: email,
+      password: password};
 
     try {
       await loginUser(userLogin);
@@ -24,28 +25,24 @@ function Userloginpage() {
       setSuccess("Logged in successfully");
       setEmail("");
       setPassword("");
-      setDashboard(true);
-    } catch (err) {
-      console.error("Login failed:", err);
-      if (err.response) {
-        if (err.response.data.detail) {
-          setError(err.response.data.detail);
+      navigate("/dashboard", { state: { currentUser: userData } });
+    } catch (error) {
+      if (error.response) {
+        if (error.response.data.detail) {
+          setError(error.response.data.detail);
         } else {
           setError("Something went wrong, please try again");
         }
       } else {
         setError("Unable to connect to backend");
+
       }
     }
   }
 
-  if (dashboard) {
-    return <Dashboard currentuser={currentUser} />;
-  }
-
   let message = null;
   if (success) {
-    message = <p className="sucess">{success}</p>; 
+    message = <p className="success">{success}</p>; 
   } else if (error) {
     message = <p className="error">{error}</p>;
   }
@@ -84,3 +81,51 @@ function Userloginpage() {
 }
 
 export default Userloginpage;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

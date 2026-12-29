@@ -92,6 +92,7 @@ def save_ticket_status(
     ticket.status = new_status
 
     ticket.updated_at = datetime.now(timezone.utc)
+    
 
     db.add(ticket)
 

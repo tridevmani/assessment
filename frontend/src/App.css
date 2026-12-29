@@ -25,7 +25,7 @@ h3 {
 }
 
 .login-container{
-     width: 350px;
+    width: 350px;
     margin: 40px auto;
     padding: 30px;
     background-color: white;
@@ -61,6 +61,7 @@ form {
 .input:focus {
     outline: none;
     border: 1px solid indigo;
+    
 }
 
 .button {
@@ -93,4 +94,43 @@ form {
     padding: 10px;
     border-radius: 5px;
     font-size: 13px;
+}
+
+.btn {
+    color: white;
+    background-color: indigo;
+    border-radius: 5px;
+    font-size: 15px;
+    padding: 10px 20px;
+    margin-top: 20px;
+    cursor: pointer;
+    border: none;
+    display: flex;
+    gap: 12px; 
+
+  
+}
+
+.btn1 {
+    color: white;
+    background-color: indigo;
+    border-radius: 5px;
+    font-size: 15px;
+    padding: 10px 20px;
+    margin-top: 20px;
+    cursor: pointer;
+    border: none;
+    display: flex;
+    gap: 12px; 
+   margin-left: auto;
+
+  
+}
+.Ticket-container{
+width: 500px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px;
+   
 }

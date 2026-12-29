@@ -1,45 +1,52 @@
-import { useState } from 'react';
-import { logoutUser } from '../network/authapi';
-import Userregpage from './Userregpage';
-import Createticketspage from './Createticketspage';
+import { useState, useEffect } from 'react';
+import { logoutUser, getCurrentUser } from '../network/authapi';
+import { useNavigate, useLocation } from 'react-router-dom';
 
-function Dashboard({ currentuser }) {
+function Dashboard() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
-  const [isLoggedOut, setIsLoggedOut] = useState(false);
-  const [createticket, setCreateticket] = useState(false);
+  const [currentuser, setCurrentuser] = useState(null);
+  const [loggingOut, setLoggingOut] = useState(false);
 
-  function ticketpage() {
-    setCreateticket(true);
-  }
+  const navigate = useNavigate();
+  const location = useLocation();
 
-  if (createticket) {
-    return <Createticketspage />;
-  }
+  useEffect(() => {
+    if (location.state && location.state.user) {
+      setCurrentuser(location.state.user);
+    } else {
+      async function fetchUser() {
+        try {
+          const userData = await getCurrentUser();
+          setCurrentuser(userData);
+        } catch (error) {
+          console.log("Failed to fetch user:");
+          navigate("/");
+        }
+      }
+      fetchUser();
+    }
+  }, [location.state, navigate]);
 
   async function handleLogout() {
+    setLoggingOut(true);
     setError("");
     setSuccess("");
 
     try {
       await logoutUser();
       setSuccess("Logged out successfully");
-      setIsLoggedOut(true);
-    } catch (err) {
-      if (err.response) {
-        if (err.response.data.detail) {
-          setError(err.response.data.detail);
-        } else {
-          setError("Something went wrong, please check");
-        }
-      } else {
-        setError("Unable to connect to backend");
-      }
+      setCurrentuser(null);
+      navigate("/");
+    } catch (error) {
+      setError("Logout failed");
+    } finally {
+      setLoggingOut(false);
     }
   }
 
-  if (isLoggedOut) {
-    return <Userregpage />;
+  if (!currentuser) {
+    return <p>not authenticated</p>;
   }
 
   let message = null;
@@ -52,12 +59,32 @@ function Dashboard({ currentuser }) {
   return (
     <div className="dashboard">
       <h2>Welcome user {currentuser.full_name}</h2>
-      <button className="button" type="button" onClick={handleLogout}>
-        Logout
+
+      <button
+        className="btn1"
+        type="button"
+        onClick={handleLogout}
+        disabled={loggingOut}
+      >
+        logout
       </button>
-      <button className="button" type="button" onClick={ticketpage}>
-        Create_ticket
+
+      <button
+        className="btn"
+        type="button"
+        onClick={() => navigate("/createticket")}
+      >
+        Create Ticket
       </button>
+
+      <button
+        className="btn"
+        type="button"
+        onClick={() => navigate("/view-tickets")}
+      >
+        View My Tickets
+      </button>
+
       {message}
     </div>
   );

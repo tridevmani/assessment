@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { registerUser } from '../network/authapi';
-import Userloginpage from './Userloginpage';
+import { useNavigate } from 'react-router-dom';
 function Userregpage() {
  
     const [fullName, setFullName] = useState("");
@@ -8,16 +8,13 @@ function Userregpage() {
     const [password, setPassword] = useState("");
     const [success, setSuccess] = useState("");
     const [error, setError] = useState("");
-    const [login,setLogin] = useState(false);
+    const navigate = useNavigate();
 
     function loginpage()
     {
-        setLogin(true);
+       navigate('/login');
     };
 
-    if (login) {
-        return <Userloginpage/>;
-    }
 
     async function handleRegister(e) {
 
@@ -35,8 +32,6 @@ function Userregpage() {
         try {
 
             const response = await registerUser(userData);
-
-            console.log("Registration successful:", response);
 
             setSuccess("User registered successfully!");
 
@@ -149,8 +144,6 @@ function Userregpage() {
 }
 
 export default Userregpage;
-
-
 
 
 

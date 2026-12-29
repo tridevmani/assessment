@@ -1,0 +1,39 @@
+
+.Ticket-container {
+    width: 80%;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+}
+
+.Ticket-container h2 {
+    text-align: center;
+    color: #333;
+}
+
+
+.ticket-card {
+    background-color: white;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid black;
+    border-radius: 6px;
+}
+
+.ticket-card h3 {
+    color: blue;
+    border-bottom: 1px solid blue;
+
+    padding-bottom: 10px;
+}
+
+.ticket-card p {
+    color: #444;
+    margin: 10px 0;
+}
+
+.error {
+    color: red;
+    margin: 10px 0;
+}

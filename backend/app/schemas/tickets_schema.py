@@ -39,7 +39,7 @@ class UpdateTicketStatus(BaseModel):
 
 class Updatedticketresopnse(BaseModel):
     status : Status
-    created_by : str
+    created_by_name : str
     updated_at : datetime 
 
 
