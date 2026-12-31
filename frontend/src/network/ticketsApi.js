@@ -15,11 +15,14 @@ export async function getTickets() {
     return response.data;
 }
 
-
-export async function updateticketstatus(updateticket_status) {
+export async function updateticketstatus(ticket_id, new_status) {
   const response = await api.patch(
-    `/api/v1/auth/tickets/${ticket_id}/status`,
-    updateticket_status
+    `/api/v1/auth/${ticket_id}/status`,
+    { status: new_status } 
   );
   return response.data;
 }
+
+
+
+

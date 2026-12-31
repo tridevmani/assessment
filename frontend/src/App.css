@@ -134,3 +134,22 @@ width: 500px;
     border-radius: 10px;
    
 }
+.Ticket-updatecontainer{
+    width: 350px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px;
+   
+}
+.label1 {
+    font-size: 15px;
+    color: #333;
+    text-align: left;
+    margin-top: 10px;
+    
+
+}
+.Filter-container {
+  width: 30px;
+}
